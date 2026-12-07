@@ -1,0 +1,154 @@
+/* Style the tab */
+.subhead {
+  margin:25px;
+    text-align: center;
+    margin-top: 20px;
+    color: rgb(213, 232, 249);
+    font-size: 20px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f4f6f8;
+  font-family: sans-serif;
+}
+
+/* Centered Scale Stage */
+.scale-container {
+  position: relative;
+  width: 340px;
+  height: 260px;
+  margin: 8px auto 28px;
+}
+
+/* Center Stand */
+.pillar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 200px;
+  background-color: #334155;
+  border-radius: 6px 6px 0 0;
+}
+
+.base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 20px;
+  background-color: #1e293b;
+  border-radius: 8px;
+}
+
+/* Rotating Crossbar */
+.beam {
+  position: absolute;
+  top: 45px;
+  left: 20px;
+  width: 300px;
+  height: 10px;
+  background-color: #d97706;
+  border-radius: 5px;
+  transform-origin: center;
+  transform: rotate(var(--tilt));
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pivot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  background-color: #1e293b;
+  border: 3px solid #f59e0b;
+  border-radius: 50%;
+}
+
+/* Hanging Trays (Counter-rotated to stay level with gravity) */
+.pan-assembly {
+  position: absolute;
+  top: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pan-assembly.left {
+  left: 0;
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -1));
+}
+
+.pan-assembly.right {
+  right: 0;
+  transform: translateX(50%) rotate(calc(var(--tilt) * -1));
+}
+
+.chain {
+  width: 3px;
+  height: 75px;
+  background-color: #64748b;
+}
+
+.pan {
+  width: 80px;
+  height: 24px;
+  background-color: #94a3b8;
+  border-bottom: 5px solid #475569;
+  border-radius: 0 0 40px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+/* Scale Control Buttons */
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  z-index: 2;
+}
+
+.controls button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.controls button:hover {
+  background-color: #1d4ed8;
+}
+
+.controls button:active {
+  transform: scale(0.96);
+}
+
+.controls button.reset {
+  background-color: #64748b;
+}
+
+.controls button.reset:hover {
+  background-color: #475569;
+}

@@ -1,0 +1,124 @@
+body {
+  background-color: rgb(20, 45, 98);
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page {
+    max-width: 900px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+
+.title {
+  text-align: center;
+  margin: 0 0 8px 0;
+  color: rgb(213, 232, 249);
+  text-shadow: rgba(218,227,250,0.9) 0px 0px 12px;
+  font-family: monospace;
+}
+
+.sub-title {
+    text-align: center;
+    margin: 0;
+    color: rgb(213, 232, 249);
+    text-shadow: rgba(218,227,250,0.9) 0px 0px 12px;
+    font-family: monospace;
+}
+
+.banner{
+    background-color: rgb(14, 30, 67);
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+.go-forward {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: rgb(226, 233, 249);
+    font-size: 16px;
+    font-weight: 500;
+
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    margin-right: 0.75cm;
+    margin-bottom: 0.5cm;;
+
+}
+.go-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: rgb(226, 233, 249);
+    font-size: 16px;
+    font-weight: 500;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    margin-left: 0.25cm;
+    margin-bottom: 0.5cm;;
+
+}
+
+#btn__back,
+#btn__forward {
+  background-color: rgb(226, 233, 249);
+  border: 10px solid rgb(226, 233, 249);
+  cursor: pointer;
+  position: relative;
+}
+
+#btn__back {
+  border-left: none;
+  margin-left: 0.4cm;
+}
+
+#btn__forward {
+  border-right: none;
+}
+
+#btn__back::before,
+#btn__forward::before {
+  border: 20px solid transparent;
+  content: "";
+  position: absolute;
+  top: calc(50% - 20px);
+}
+
+#btn__back::before {
+  border-right-color:rgb(226, 233, 249);
+  left: -38px;
+}
+
+#btn__forward::before {
+  border-left-color: rgb(226, 233, 249);
+  right: -38px;
+}
+
+/* Hover States */
+#btn__back:hover,
+#btn__forward:hover {
+  background-color: navy;
+  border-color: navy;
+}
+
+#btn__back:hover::before {
+  border-right-color: navy;
+}
+
+#btn__forward:hover::before {
+  border-left-color: navy;
+}

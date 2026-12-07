@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 5</title>
+    <link rel="stylesheet" href="../styles\page5.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">The Main Dilemma</h1>
+        </div>
+
+         <p class="subhead">The main problem of this case comes from the primary dilemma of <b>security</b> vs. <b>privacy</b>. <i>What should be prioritized?</i> The security of the university and campus networks OR the privacy of the students, faculty, and other users who use and depend on campus networks. </p>
+
+        <section class="tabs-container">
+            <!-- Tab links -->
+        <div class="tab">
+        <button class="tablinks" onclick="openCase(event, 'Security')">Security</button>
+        <button class="tablinks" onclick="openCase(event, 'Privacy')">Privacy</button>
+        </div>
+
+        <!-- Tab content -->
+        <div id="Security" class="tabcontent">
+        <h3><b>SECURITY FIRST:</b> Prioritizing Campus Cybersecurity & Threat Defense</h3>
+        <p><b> The Argument:</b> Campus networks are high-value and vulnerable environments,that have multiple of personal and managed devices frequently connecting. A centralized DNS resolution and a 90-day log window increase 
+            overall network security, by giving security teams important visibility (such as logging) to defend the network againt threats.</p>
+        
+        <div class="dilemma-cols">
+        <div class="benefits-col">   
+        <p><b>Benefits</b></p>
+        <ul>
+            <li>Early Threat Detection</li>
+            <li>Fast Breach and Incident Tracing and Response</li>
+            <li>Meet Federal Research Security Mandates</li>
+            <li>Covers DNS Traffic Blindspots that Compromise Security </li>
+            <li>Ensures a Reliable Network for All Campus Users </li>
+            
+        </ul>
+        </div>
+
+        <div class="concerns-col">   
+        <p><b>Concerns</b></p>
+        <ul>
+            <li>Feeling of Surveillance</li>
+            <li>Increases University Liability in Cases of Breaches or Hacking</li>
+            <li>Single Point of Failure</li>
+            <li>Requires High Management and Troubleshooting if Issues Occur</li>
+        </ul>
+        </div>
+        </div>
+        </div>
+
+
+        <div id="Privacy" class="tabcontent">
+       <h3><b>PRIVACY FIRST:</b>Prioritizing User Privacy and Autonomy</h3>
+        <p><b> The Argument:</b> A 90-day window of identifiable DNS history as well as blocking external DNS centralizes every domain lookup into university monitored logs. With reliance on campus Wi-fi, 
+            the implementation of the system feels like surveillance of both academic and personal life on campus.</p>
+        
+        <div class="dilemma-cols">
+        <div class="benefits-col">    
+        <p><b>Benefits</b></p>
+        <ul>
+            <li>Preserves Academic Freedom and Freedom of Inquiry</li>
+            <li>Recognizes Campus Wi-Fi Use for Personal Use for Residental/Dorming Students</li>
+            <li>Protects Vulnerable + International Communities </li>
+            <li>Lowers Mass Outage/ Failure Risk</li>
+            
+        </ul>
+        </div>
+        
+        <div class="concerns-col">   
+        <p><b>Concerns</b></p>
+        <ul>
+            <li>Feeling of Surveillance</li>
+            <li>Increases University Liability in Cases of Breaches or Hacking</li>
+            <li>Single Point of Failure</li>
+            <li>Requires High Management and Troubleshooting if Issues Occur</li>
+        </ul>
+        </div>
+        </div>
+        </div>
+        </section>
+    </main>
+
+
+
+     <a href="page6.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page4.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+</body>
+<script>
+    function openCase(evt, caseName) {
+    // Declare all variables
+    var i, tabcontent, tablinks;
+
+    // Get all elements with class="tabcontent" and hide them
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(caseName).style.display = "block";
+    evt.currentTarget.className += " active";
+    }
+</script>
+</html>

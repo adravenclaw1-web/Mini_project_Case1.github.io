@@ -1,0 +1,80 @@
+.subhead {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 24px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.5;
+    color: rgb(213, 232, 249);
+}
+
+.rec-wrapper {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+.rec-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.rec-panel {
+    background-color: rgb(14, 30, 67);
+    border: 1px solid rgba(213, 232, 249, 0.24);
+    border-radius: 14px;
+    padding: 26px 28px 30px;
+    box-sizing: border-box;
+}
+
+.benefits-panel {
+    border-top: 4px solid #cde7df;
+}
+
+.tradeoffs-panel {
+    border-top: 4px solid #f3e3be;
+}
+
+.rec-panel h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    color: rgb(235, 241, 248);
+}
+
+.benefits-panel h2 {
+    color: #cde7df;
+}
+
+.tradeoffs-panel h2 {
+    color: #f3e3be;
+}
+
+.rec-panel ul {
+    margin: 0;
+    padding-left: 22px;
+    line-height: 1.6;
+    font-size: 16px;
+    color:rgb(213, 232, 249);
+}
+
+.rec-panel li {
+    color:rgb(213, 232, 249);
+    margin-bottom: 10px;
+}
+
+.rec-panel li:last-child {
+     color: rgb(213, 232, 249);
+    margin-bottom: 0;
+}
+
+@media (max-width: 820px) {
+    .rec-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .rec-wrapper {
+        padding: 0 18px;
+    }
+}

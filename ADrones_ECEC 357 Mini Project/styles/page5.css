@@ -1,0 +1,137 @@
+/* Style the tab */
+.subhead {
+  margin:25px;
+    text-align: center;
+    margin-top: 20px;
+    color: rgb(213, 232, 249);
+    font-size: 20px;
+}
+
+
+.tabs-wrapper {
+    margin-left:30px;
+    margin-right:30px; 
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+
+
+.tab {
+  margin-top:40px;
+  box-sizing: border-box;
+  display: grid;
+  background-color: rgb(225, 232, 242);
+  border-bottom: 2px solid rgb(200, 212, 226);
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Style the buttons that are used to open the tab content */
+.tab button {
+  float: none; /* Overrides W3Schools float: left */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(55, 75, 105);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab button:first-child {
+    border-right: 1px solid rgb(200, 212, 226);
+}
+
+/* Change background color of buttons on hover */
+.tab button:hover {
+  background-color: rgb(207, 228, 252);
+  color: rgb(26, 115, 232);
+}
+
+/* Create an active/current tablink class */
+.tab button.active {
+  background-color: rgb(235, 241, 248);
+  color: navy;
+}
+
+/* Style the tab content */
+.tabcontent {
+  margin-left:30px;
+  margin-right:30px; 
+  box-sizing: border-box;
+  width: 100% !important;
+  margin: 0 !important;
+   display: none;
+    padding: 32px 36px;
+    background-color: rgb(14, 30, 67);
+    color: rgb(213, 232, 249);
+    text-align: left;
+    border: none;
+     border-radius: 0 0 16px 16px;
+}
+
+.dilemma-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.benefits-col,
+.concerns-col {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 18px 22px;
+}
+
+.benefits-col {
+    border-top: 4px solid #34d399; /* teal/emerald accent */
+}
+
+.concerns-col {
+    border-top: 4px solid #fbbf24; /* amber accent */
+}
+
+.benefits-col h4,
+.concerns-col h4 {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.benefits-col h4 {
+    color: #6ee7b7;
+}
+
+.concerns-col h4 {
+    color: #fcd34d;
+}
+
+.benefits-col ul,
+.concerns-col ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #f1f5f9;
+}
+
+.benefits-col li,
+.concerns-col li {
+    margin-bottom: 8px;
+}
+
+.benefits-col li:last-child,
+.concerns-col li:last-child {
+    margin-bottom: 0;
+}

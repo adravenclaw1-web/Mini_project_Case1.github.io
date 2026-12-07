@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 3</title>
+    <link rel="stylesheet" href="../styles\page3.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+    <div class="banner">
+        <h1 class="title">DoH and DoT</h1>
+    </div>
+
+    <div class="content-container">
+    <div class="left-column">
+    <section class="question-row">
+        <h2 class="question">What is<br> DoH <br> and <br> DoT?</h2>
+        <img class="file2_1" src="../images/file.png" width="70" height="70">
+    </section>
+
+    <section class="question-row">
+        <h2 class="question">How<br>does it<br> affect<br> the case?</h2>
+        <img class="file2_2" src="../images/file.png" width="70" height="70">
+    </section>
+    </div>
+
+    <div class="right-column">
+    
+    <section id="answer1" class="answer-row hidden">
+        <p><strong>DoH</strong> stands for <strong>DNS over HTTP</strong>. It is a network protocol that encrypts DNS queries inside HTTPS traffic and sends them
+        over <b>TCP port 443</b>. It is often used directly inside web browsers, and blends in with normal web browsing.</p>
+
+        <p><strong>DoT</strong> stands for <strong>DNS over TLS</strong>. It is a network protocol that regulates DNS traffic by creating an encrypted TLS tunnel
+        over <b>TCP port 853</b>. It keeps DNS traffic separate and easy to manage.</p>
+
+        <p><b>Both</b> protocols are used to improve privacy and prevent tampering of DNS queries. While DoT relies on DNS resolvers and is more widely used than DoH, 
+            DoH is becoming more adopted due to increased security and it ability to be used with any web browser that support HTTPS. 
+        </p>
+        <img src="../images\DNS.png" width="150" height="100">
+
+    </section>
+
+    <section id="answer2" class="answer-row hidden">
+        <p>DNS over TLS (DoT) and DNS over HTTPS (DoH) directly challenges usual campus DNS management because they encrypt queries and allow local 
+            university resolvers to be bypassed. Forcing campus devices (student and faculty laptops, school provided computers, etc.) onto university resolvers and blocking external DoH/DoT does restore security and logging visibility for the university.</p>
+        <p> However it also introduces huge issues in operation: centralizing all campus traffic through university hosts alone may cause congestion or large scale failure if any issues with resolvers. There are also concerns with privacy as DNS logs gives the university visibility of all browser activity on  campus.</p>
+    </section>
+    </div>
+    </main>
+    <a href="page4.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page2.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+
+</body>
+<script>
+  let file1 = document.querySelector('.file2_1');
+  let file2 = document.querySelector('.file2_2');
+  let answer1 = document.getElementById('answer1');
+  let answer2 = document.getElementById('answer2');
+
+  file1.addEventListener('click', () => {
+    answer1.classList.remove('hidden'); // Shows Answer 1
+    answer2.classList.add('hidden');    // Hides Answer 2
+  });
+
+  file2.addEventListener('click', () => {
+    answer2.classList.remove('hidden'); // Shows Answer 2
+    answer1.classList.add('hidden');    // Hides Answer 1
+  });
+</script>
+</html>

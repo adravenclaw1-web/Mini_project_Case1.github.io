@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 6</title>
+    <link rel="stylesheet" href="../styles/page6.css" />
+    <link rel="stylesheet" href="../styles/all.css" />
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">The Middle Ground</h1>
+        </div>
+
+        <p class="subhead">
+            To find a practical alternative to the university's proposal, there needs to be a balance between total surveillance and total blind spots—restoring network security and threat visibility while protecting campus users' privacy and reducing data risks.
+        </p>
+
+        <div class="scale-stage">
+            <div class="scale-container">
+                <div class="pillar"></div>
+                <div class="base"></div>
+
+                <!-- The beam rotates based on weight difference -->
+                <div class="beam" id="beam">
+                    <div class="pivot"></div>
+
+                    <!-- Left Pan (Security) -->
+                    <div class="pan-assembly left">
+                        <div class="chain"></div>
+                        <div class="pan" id="left-pan">0</div>
+                        <span class="pan-label">Security</span>
+                    </div>
+
+                    <!-- Right Pan (Privacy) -->
+                    <div class="pan-assembly right">
+                        <div class="chain"></div>
+                        <div class="pan" id="right-pan">0</div>
+                        <span class="pan-label">Privacy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button Controls -->
+            <div class="controls">
+                <button type="button" id="security-btn">+ Security</button>
+                <button type="button" id="privacy-btn">+ Privacy</button>
+                <button type="button" id="reset-btn" class="reset">Reset</button>
+            </div>
+        </div>
+    </main>
+
+    <a href="page7.html" class="go-forward" id="next">
+        NEXT
+        <button aria-label="Forward" id="btn__forward"></button>
+    </a>
+
+    <a href="page5.html" class="go-back" id="back">
+        BACK
+        <button aria-label="Back" id="btn__back"></button>
+    </a>
+
+    <script>
+        let securityScore = 0;
+        let privacyScore = 0;
+
+        const leftPan = document.getElementById('left-pan');
+        const rightPan = document.getElementById('right-pan');
+        const securityBtn = document.getElementById('security-btn');
+        const privacyBtn = document.getElementById('privacy-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        function updateScale() {
+            leftPan.textContent = securityScore;
+            rightPan.textContent = privacyScore;
+
+            // Positive angle tilts right (Privacy heavier), negative tilts left (Security heavier)
+            const difference = privacyScore - securityScore;
+            const maxAngle = 24;
+            const sensitivity = 4; // Degrees tilted per point difference
+
+            const angle = Math.max(-maxAngle, Math.min(maxAngle, difference * sensitivity));
+            document.documentElement.style.setProperty('--tilt', `${angle}deg`);
+            document.documentElement.style.setProperty('--counter-tilt', `${-angle}deg`);
+        }
+
+        securityBtn.addEventListener('click', () => {
+            securityScore += 1;
+            updateScale();
+        });
+
+        privacyBtn.addEventListener('click', () => {
+            privacyScore += 1;
+            updateScale();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            securityScore = 0;
+            privacyScore = 0;
+            updateScale();
+        });
+
+        updateScale();
+    </script>
+</body>
+</html>

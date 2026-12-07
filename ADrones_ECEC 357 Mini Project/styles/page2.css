@@ -1,0 +1,115 @@
+
+.content-container {
+    display: flex;
+    align-items: flex-start; 
+    gap: 100px;              
+    margin-top: 30px;        
+    margin-left: 30px;       
+}
+.question-row {
+    display: flex;
+    align-items: center; 
+    gap: 35px; 
+    margin-bottom:30px;           
+}
+.question {
+    text-align: left;
+    color: rgb(213, 232, 249);
+    font-size: 40px;
+    margin: 0; 
+}
+
+.file2_1{
+    margin-left: 65px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.file2_1:hover{
+    transform: scale(1.08);
+}
+
+.file2_2{
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.file2_2:hover{
+    transform: scale(1.08);
+}
+
+
+.right-column {
+    flex: 1;
+    margin-right: 40px;
+}
+
+
+.answer-row {
+    background-color: rgb(240, 244, 248);
+    border: 2px solid rgb(213, 232, 249); 
+    border-radius: 8px;
+    padding-left: 15px; 
+    padding-right: 10px;  
+    font-size: 20px;
+    text-align: center;  
+    color:  rgb(26, 56, 126); 
+}
+
+.hidden {
+    display: none;
+}
+
+.answer-row details + details {
+    margin-top: 16px;
+}
+
+/* Style each <details> block as a distinct section */
+.answer-row details {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(214, 224, 236);
+    border-radius: 12px;
+    padding: 14px 20px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    row-gap:10px;
+}
+
+.answer-row details ul {
+    margin: 14px 0 4px 0;
+    padding-top: 12px;
+    padding-left: 22px;
+    border-top: 1px solid rgb(230, 236, 244);
+    list-style-type: disc;
+}
+
+
+
+
+.dns-diagram-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 20px 20px 20px;
+    flex-wrap: wrap; /* Keeps it responsive on smaller screens */
+}
+
+.diagram-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 4px;
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(220, 214, 200);
+    border-radius: 16px;
+    color: rgb(30, 53, 87);
+    font-weight: bold;
+    font-size: 18px;
+    min-width: 80px;
+}
+
+.node-icon {
+    font-size: 20px;
+}

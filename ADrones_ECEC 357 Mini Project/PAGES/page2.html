@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 2</title>
+    <link rel="stylesheet" href="../styles\page2.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+    <div class="banner">
+        <h1 class="title">How DNS Works</h1>
+    </div>
+
+    <div class="content-container">
+    <div class="left-column">
+    <section class="question-row">
+        <h2 class="question">What<br> is<br> DNS?</h2>
+        <img class="file2_1" src="../images/file.png" width="70" height="70">
+    </section>
+
+    <section class="question-row">
+        <h2 class="question">What can<br>DNS<br>resolvers<br>observe?</h2>
+        <img class="file2_2" src="../images/file.png" width="70" height="70">
+    </section>
+    </div>
+
+    <div class="right-column">
+    
+    <section id="answer1" class="answer-row hidden">
+        <p> <strong>DNS</strong> stands for <strong>Domain Name System.</strong> It is a the internet's directory that translate human-friendly domain names (such as google.com OR drexel.edu) 
+        into routable IP addresses. This process is called <strong> DNS resolution</strong>, which makes it significantly easy for users to search and accesss websites. </p>
+        <p>DNS resolution takes place on the <strong>DNS resolver</strong> (or  recursive DNS server). The resolver is what sit between users, and the applications they are asking for. When a user types a website address into their browser, it is like
+        the computer asking the resolver <i>"Do you know where to find ...?".</i> The resolver's job is to find the answer for the user. </p>
+
+        <section class="dns-diagram-row">
+            <!-- User Icon -->
+            <div class="diagram-node">
+                <div class="node-icon">👤</div>
+                <span>User</span>
+            </div>
+
+            <span class="arrow">&#8594;</span>
+
+            <!-- User Computer -->
+            <div class="diagram-node">
+                <div class="node-icon">	🖥️</div>
+                <span>User Computer</span>
+            </div>
+
+            <span class="arrow">&#8644;</span>
+
+            <!-- DNS Resolver -->
+            <div class="diagram-node">
+                <div class="node-icon">🔎</div>
+                <span>DNS Resolver</span>
+            </div>
+
+            <span class="arrow">&#8644;</span>
+
+            <!-- Servers -->
+            <div class="diagram-node">
+                <div class="node-icon">🗄️</div>
+                <span>Root, TLD, & Auth. Servers</span>
+            </div>
+        </section>
+        
+    </section>
+
+    <section id="answer2" class="answer-row hidden">
+        <section>
+            <details>
+            <summary>What DNS Can Observe</summary>
+            <ul>
+                <li>Source IP Address</li>
+                <li>Queried Domain Names</li>
+                <li>Query Timestamps and Frequency</li>
+                <li>Query Types</li>
+            </ul>
+            </details>
+        </section>
+
+        <section>
+
+            <details>
+            <summary>What DNS Learn OR See Over Time</summary>
+            <ul>
+                <li> Approximate Physical Location</li>
+                <li>Browsing Habits & Interest</li>
+                <li>Device Types</li>
+                <li>Daily Routes & Offline-Online Schedules</li>
+                <li>Installed Software & Smart Devices</li>
+            </ul>
+            </details>
+        </section>
+    </section>
+    </div>
+    </div>
+    </main>
+
+    <a href="page3.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page1.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+
+</body>
+<script>
+  let file1 = document.querySelector('.file2_1');
+  let file2 = document.querySelector('.file2_2');
+  let answer1 = document.getElementById('answer1');
+  let answer2 = document.getElementById('answer2');
+
+  file1.addEventListener('click', () => {
+    answer1.classList.remove('hidden'); // Shows Answer 1
+    answer2.classList.add('hidden');    // Hides Answer 2
+  });
+
+  file2.addEventListener('click', () => {
+    answer2.classList.remove('hidden'); // Shows Answer 2
+    answer1.classList.add('hidden');    // Hides Answer 1
+  });
+</script>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 7</title>
+    <link rel="stylesheet" href="../styles/all.css" />
+    <link rel="stylesheet" href="../styles/page7.css" />
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">Evaluation of Alternatives</h1>
+        </div>
+
+        <p class="subhead">
+            Here are three proposed options that the university can choose from.
+        </p>
+
+        <div class="tabs-wrapper">
+            <div class="tab">
+                <button class="tablink" onclick="openPage('Option1', this, '#f1f5f9')">Option 1</button>
+                <button class="tablink" onclick="openPage('Option2', this, '#f1f5f9')" id="defaultOpen">Option 2</button>
+                <button class="tablink" onclick="openPage('Option3', this, '#f1f5f9')">Option 3</button>
+            </div>
+
+            <div id="Option1" class="tabcontent">
+                <h3>Option 1: Enforced Campus Resolver (Original Proposal) w/ Reduced Days of Query Logging</h3>
+                <p class="summary-line">
+                    <b>Main Idea:</b> Requires all campus devices to use university DNS resolvers (blocking or redirecting external DoH/DoT) and retains identifiable query logs for a reduced 30-60 days.
+                </p>
+
+                <div class="category-block">
+                    <span class="label-badge badge-pros">Pros</span>
+                    <ul>
+                        <li>Maintains large amount of log history and data for tracing malware or phishing.</li>
+                        <li>Enables campus-wide blocking of known malicious domains (threat, spam, etc.).</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-cons">Cons</span>
+                    <ul>
+                        <li>While lowered from 90 days, still keeps a 30-60 day behavioral log of academic and personal browsing.</li>
+                        <li>Restricts user autonomy by overriding outside DoH/DoT encryption choices.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-limits">Limits</span>
+                    <ul>
+                        <li>DNS alone does not show full URL paths, or packet payloads, just domain names and timing.</li>
+                        <li>Shared services make domain-based logs crowded and "noisy".</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-impact">Tradeoffs</span>
+                    <ul>
+                        <li>Feelings of needing to regulate or censor searches n sensitive academic research, mental and physical health searches, or political topics.</li>
+                        <li>Increased risk of institutional breach, insider-access, or data exposure as resolver is centralized.</li>
+                        <li>Increase use of personal VPN or hotspots, reducing campus visibility for those user and overall.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="Option2" class="tabcontent">
+                <h3>Option 2: Enforced Resolver with Shorter Retention of Data, Strict Privacy Safeguards, and Clear Notice of System Change</h3>
+                <p class="summary-line">
+                    <b>Main Idea:</b> Uses the campus resolver for real-time threat filtering and alerts, but keeps identifiable logs for a short incident window (7-14 days or no more than 30 days) 
+                    rather than 90 days and purges logs immediately after window ends. It also restricts access to authorized security/IT staff and analysts for audit logs, and provides clear campus-wide notice of terms of new system.
+                </p>
+
+                <div class="category-block">
+                    <span class="label-badge badge-pros">Pros</span>
+                    <ul>
+                        <li>Still protects against malware,phising and other security incidents with building a 90-day data archive.</li>
+                        <li>Enforces accountabily with authorization for those observing the log/data and being transparent with privacy disclosures.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-cons">Cons</span>
+                    <ul>
+                        <li>Cannot investigate incidents older than the short retention window. Limits tracing.</li>
+                        <li>Requires ongoing management and handling of audit logs and large workflows. </li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-limits">Limits</span>
+                    <ul>
+                        <li>Blocking external DoH/DoT can still cause client/browser conflicts.</li>
+                        <li>Short retention may not satify certain compliance for federal or other sensitive research systems.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-impact">Tradeoffs</span>
+                    <ul>
+                        <li>Short retention window may put pressure on analysts to pull identity records quickly before logs expire.</li>
+                        <li>A notice without opt-outs still requires campus users to trust that access rules and retention timers are enforced as promised.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="Option3" class="tabcontent">
+                <h3>Option 3: Non-mandatory / Opt-In Resolver w/ Filtering Without Identifiable Logging</h3>
+                <p class="summary-line">
+                    <b>Main Idea:</b> University offers protective DNS filtering by default without retaining user-identifiable query histories, allowing users/devices to use external DoH/DoT or opt out completely.
+                </p>
+
+                <div class="category-block">
+                    <span class="label-badge badge-pros">Pros</span>
+                    <ul>
+                        <li>Strongest option for protection of user privacy, autonomy, and academic inquiry.</li>
+                        <li>Minimal stored query history reduces data breach and exposure liability.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-cons">Cons</span>
+                    <ul>
+                        <li>Leaves blind spots in cybersecurity when devices use external DoH/DoT or opt out</li>
+                        <li>Less logging and data history when tracing outbreaks across campus.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-limits">Limits</span>
+                    <ul>
+                        <li>Blocklists only stop or catch <i>already</i> known bad domains making internal attacks or newly registered malicious domains harder to spot.</li>
+                        <li>Shifts more device security and safety responsibility onto students and faculty.</li>
+                    </ul>
+                </div>
+
+                <div class="category-block">
+                    <span class="label-badge badge-impact">Tradeoffs</span>
+                    <ul>
+                        <li>Compromised personal devices may remain active and affecting others longer on shared Wi-Fi, without early detection.</li>
+                        <li>Without DNS-level log viewing, IT may have to find other less convenient ways to troubleshoot or inspect security incidents. </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="page8.html" class="go-forward" id="next">
+        NEXT
+        <button aria-label="Forward" id="btn__forward"></button>
+    </a>
+
+    <a href="page6.html" class="go-back" id="back">
+        BACK
+        <button aria-label="Back" id="btn__back"></button>
+    </a>
+
+    <script>
+        function openPage(pageName, elmnt, color) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tablink");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].style.backgroundColor = "";
+                tablinks[i].style.color = "";
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(pageName).style.display = "block";
+            elmnt.style.backgroundColor = color;
+            elmnt.style.color = "#16324f";
+            elmnt.classList.add("active");
+        }
+
+        document.getElementById("defaultOpen").click();
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 10</title>
+    <link rel="stylesheet" href="../styles\page10.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">Counterarguments</h1>
+        </div>
+
+         <p class="subhead"> Click on each speech a speech bubble below to see how the proposal addresses common counterarguments.</p>
+
+    <div class="container">
+  <div class="bubbles">
+    <div
+      class="bubble"
+      role="button"
+      tabindex="0"
+      data-title="Counterargument 1:"
+      data-response="A 21-day window still covers typical detection cycles for phishing and malware, as well as compromises without forcing the university to keep three months of behavioral data and log history."
+    >
+      <div class="bubble-text-wrapper">
+        <p class="bubble-text">
+          "Shortening the log retention from 90 days down to 21 days hurts incident investigations of issues/threat with long trails and limits tracing."
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="bubble"
+      role="button"
+      tabindex="0"
+      data-title="Counterargument 2:"
+      data-response="Dorms serve as students' personal living spaces where private daily life happens. Excluding dorm networks prevents turning student housing into a monitored area while still protecting essential university-managed devices, administrative systems, and shared academic networks."
+    >   
+      <div class="bubble-text-wrapper">
+        <p class="bubble-text">
+          "Excluding dorm networks or allowing exceptions leaves gaps in campus security."
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="bubble"
+      role="button"
+      tabindex="0"
+      data-title="Counterargument 3:"
+      data-response="Domain-level resolution and filtering already intercept many malicious domains early while avoiding over-collection of sensitive path-level browsing details and reducing breach/ data exposure."
+    >
+      <div class="bubble-text-wrapper">
+        <p class="bubble-text">
+          "DNS-only logging without full URLs or payloads limits threat detection and makes it harder to understand context."
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+    </main>
+
+    <!-- Popup Modal -->
+    <div id="popup-overlay" class="popup-overlay" aria-hidden="true">
+        <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+            <button type="button" id="popup-close" class="popup-close" aria-label="Close popup">&times;</button>
+            <h3 id="popup-title"></h3>
+            <div class="popup-response-label">Response</div>
+            <p id="popup-response"></p>
+        </div>
+    </div>
+        
+    </main>
+
+
+
+     <a href="page11.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page9.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+</body>
+<script>
+    const overlay = document.getElementById('popup-overlay');
+        const popupTitle = document.getElementById('popup-title');
+        const popupResponse = document.getElementById('popup-response');
+        const closeBtn = document.getElementById('popup-close');
+
+        function openBubblePopup(bubble) {
+            popupTitle.textContent = bubble.dataset.title;
+            popupResponse.textContent = bubble.dataset.response;
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function closePopup() {
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.bubble').forEach((bubble) => {
+            bubble.addEventListener('click', () => openBubblePopup(bubble));
+            bubble.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openBubblePopup(bubble);
+                }
+            });
+        });
+
+        closeBtn.addEventListener('click', closePopup);
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closePopup();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('open')) {
+                closePopup();
+            }
+        });
+    </script>
+</html>

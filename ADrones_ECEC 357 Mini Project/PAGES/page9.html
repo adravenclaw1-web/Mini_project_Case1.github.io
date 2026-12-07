@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 9</title>
+    <link rel="stylesheet" href="../styles\page9.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">Benefits and Tradeoffs of Recommendation</h1>
+        </div>
+
+         <p class="subhead">
+            <b> Recommendation Summary:</b> Implement the university-operated DNS resolver conditionally. Have a 21-day retention and purge, exclude dorms and student housing, provide clear notice, and place strict bans on academic or HR surveillance.
+        </p>
+
+        <section class="rec-wrapper">
+            <div class="rec-columns">
+                <div class="rec-panel benefits-panel">
+                    <h2>Benefits</h2>
+                    <ul>
+                        <li><b>Maintains Baseline Cybersecurity:</b> The system stops cyber threats early, by blocking dangerous links, viruses, and phishing scams at the network "door" before they can infect campus computers.</li>
+                        <li><b>Protects Personal Privacy of Users</b>Deleting raw records after 30 days and hiding user names ensures the university does not hold onto sensitive browsing history that could be leaked in a hack or expose personal information of students and faculty.</li>
+                        <li><b>Allows Academic Freedom:</b> Strict rules against data viewing/ spying, along with the exclusion of dorm networks, let students and professors research and browse freely without worrying that administrators are surveillancing them.</li>
+                        <li><b>Builds Trust of Campus Community:</b>Explaining what data is collected, logging every time IT staff check the records, and offering quick ways to unblock safe websites keeps the system fair and transparent.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-panel tradeoffs-panel">
+                    <h2>Acknowledged Tradeoffs</h2>
+                    <ul>
+                        <li><b>Less History for Investigation:</b> Deleting logs after 21 days instead of 90 means IT cannot look back several months to trace a hidden threat that moved slowly.</li>
+                        <li><b>Some Unmonitored Traffic:</b> Leaving out dorm networks and allowing personal VPNs means the system will not catch every single threat on campus, trading total control for better student privacy.</li>
+                    </ul>
+
+            </div>
+        </section>
+        
+    </main>
+
+
+
+     <a href="page10.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page8.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+</body>
+<script>
+    function openCase(evt, caseName) {
+    // Declare all variables
+    var i, tabcontent, tablinks;
+
+    // Get all elements with class="tabcontent" and hide them
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(caseName).style.display = "block";
+    evt.currentTarget.className += " active";
+    }
+</script>
+</html>

@@ -1,0 +1,20 @@
+/* Style the tab */
+.subhead {
+  margin:25px;
+    text-align: center;
+    margin-top: 20px;
+    color: rgb(213, 232, 249);
+    font-size: 20px;
+}
+
+
+.answer-row {
+    background-color: rgb(240, 244, 248);
+    border: 2px solid rgb(213, 232, 249); 
+    border-radius: 8px;
+    padding-left: 15px; 
+    padding-right: 10px;  
+    font-size: 20px;
+    text-align: left;  
+    color:  rgb(26, 56, 126); 
+}

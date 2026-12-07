@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 1</title>
+    <link rel="stylesheet" href="../styles\page1.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+    <div class="banner">
+        <h1 class="title">The Case</h1>
+    </div>
+    </main>
+
+    <div class="content-container">
+    <div class="left-column">
+    <section class="question-row">
+        <img class="file2_1" src="../images/file.png" width="200" height="200">
+    </section>
+    </div>
+
+    <div class="right-column">
+    <section id="answer1" class="answer-row hidden">
+        <p><strong>THE CASE</strong> A university proposes requiring campus devices to use university-operated DNS resolvers and retaining DNS
+        queries for 90 days to detect malware, phishing, and compromised devices. Students and faculty worry that
+        DNS histories can reveal sensitive activities.  </p>
+
+        <p><strong>THE GOAL: Recommend whether the system should be implemented and
+        under what conditions.</strong></p>
+
+
+    </section>
+    </div>
+    </div>
+
+    <a href="page2.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="cover.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+
+</body>
+<script>
+let file1 = document.querySelector('.file2_1');
+  let file2 = document.querySelector('.file2_2');
+  let answer1 = document.getElementById('answer1');
+  let answer2 = document.getElementById('answer2');
+
+  file1.addEventListener('click', () => {
+    answer1.classList.remove('hidden'); // Shows Answer 1
+    answer2.classList.add('hidden');    // Hides Answer 2
+  });
+
+  file2.addEventListener('click', () => {
+    answer2.classList.remove('hidden'); // Shows Answer 2
+    answer1.classList.add('hidden');    // Hides Answer 1
+  });
+</script>
+</html>

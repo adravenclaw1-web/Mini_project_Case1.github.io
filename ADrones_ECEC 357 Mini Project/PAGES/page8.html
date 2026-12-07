@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 8</title>
+    <link rel="stylesheet" href="../styles\page8.css" />
+    <link rel="stylesheet" href="../styles\all.css" />
+
+</head>
+<body>
+    <main class="page">
+        <div class="banner">
+            <h1 class="title">Recommended Solution</h1>
+        </div>
+
+         <p class="subhead"> <strong>Modified and Polished Option 2: </strong>I recommend <b>implementing the university-operated DNS resolver system with specific conditions:</b> the system must enforce 
+            strict privacy safeguards. I also would suggest limiting retention to 21 days (3 weeks) instead of 90 days, and only having authorized security and IT have full access and visibility of logs to 
+          block malicious domains and investigate active threats. There should also clear privacy notice sent campus-wide so all users can have clear understanding on the newly implemented system. </p>
+
+        <section id="answer2" class="answer-row">
+        <section>
+            <details>
+            <summary>Full Terms and Conditions</summary>
+            <ul>
+                <li>Automatically purge raw query logs after 21 days. </li>
+                <li>Do not log full URLs; ensure the system strictly captures DNS domain queries, but NOT full HTTP/HTTPS URL paths or payload data.</li>
+                <li>Prohibit overbearing academic surveillance and logging; establish a strict policy that DNS logs cannot be used to monitor faculty and student research, attendance, or employee productivity.</li>
+                <li>Limit mandatory university-operated DNS resolvers to campus-owned devices, hardware and main campus networks ONLY;  exclude residential dorm networks. (<b>NOTE:</b> Providing clear opt-out paths for personal devices or sensitive where reasonable and appropriate).</li>
+                <li>Publish a clear privacy notice; inform the campus community exactly what data is collected, how long it is kept, how blocklists are curated, and how false positives/alerts are appealed.</li>
+            </ul>
+            </details>
+        </section>
+
+        
+    </main>
+
+
+
+     <a href="page9.html" class="go-forward" id="next">
+            NEXT
+            <button aria-label="Forward" id="btn__forward"></button>
+        </a>
+
+    <a href="page7.html" class="go-back" id="next">
+            BACK
+            <button aria-label="Back" id="btn__back"></button>
+        </a>
+</body>
+<script>
+    function openCase(evt, caseName) {
+    // Declare all variables
+    var i, tabcontent, tablinks;
+
+    // Get all elements with class="tabcontent" and hide them
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+
+    // Get all elements with class="tablinks" and remove the class "active"
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the current tab, and add an "active" class to the button that opened the tab
+    document.getElementById(caseName).style.display = "block";
+    evt.currentTarget.className += " active";
+    }
+</script>
+</html>
